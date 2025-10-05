@@ -1,0 +1,63 @@
+print("===== Welcome to CLI Restaurant =====")
+print("Today's Menu:")
+print("1. Biryani - Rs. 250")
+print("2. Burger  - Rs. 200")
+print("3. Pizza   - Rs. 800")
+print("4. Karahi  - Rs. 1200")
+print("5. Qorma   - Rs. 300")
+print("====================================")
+
+# Step 1: Menu dictionary
+menu = {
+    "biryani": 250,
+    "burger": 200,
+    "pizza": 800,
+    "karahi": 1200,
+    "qorma": 300
+}
+
+# Step 2: Store orders
+order_list = []
+total_bill = 0
+
+while True:
+    order = input("\nEnter the item(s) you want (comma separated, or type 'done' to finish): ").lower()
+    
+    if order == "done":
+        break
+
+    items = [item.strip() for item in order.split(",")]  # split items by comma
+    
+    for item in items:
+        if item in menu:
+            qty = int(input(f"How many {item.capitalize()} do you want? "))
+            price = menu[item] * qty
+            order_list.append((item.capitalize(), qty, price))
+            total_bill += price
+            print(f"✅ Added {qty} {item.capitalize()}(s). Subtotal = Rs. {price}")
+        else:
+            print(f"❌ Sorry! '{item}' is not available.")
+
+# Step 3: Apply discount if applicable
+discount = 0
+if total_bill >= 1000:
+    discount = total_bill * 0.10
+    final_bill = total_bill - discount
+else:
+    final_bill = total_bill
+
+# Step 4: Final Bill
+print("\n===== Final Bill =====")
+for item, qty, price in order_list:
+    print(f"{item} x {qty} = Rs. {price}")
+print("----------------------------")
+print(f"Total Bill = Rs. {total_bill}")
+
+if discount > 0:
+    print(f"🎉 Discount Applied (10%) = Rs. {discount:.0f}")
+    print(f"Final Bill = Rs. {final_bill:.0f}")
+else:
+    print("No Discount Applied")
+
+print("============================")
+print("🙏 Thank you for visiting CLI Restaurant!")
